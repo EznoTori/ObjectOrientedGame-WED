@@ -30,6 +30,7 @@ void draw() {
   player.playerMove();
   
   saws.SawsDisplay();// saws
+  saws.SawsMove();
   saws.SawsContact(player.Playerx,player.Playery, player.size);
 
   

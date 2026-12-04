@@ -10,7 +10,24 @@ class Saws {
     velocity = new PVector(random(1, 2), random(1, 2));
   }
   void SawsMove() {
+    position.x = constrain(position.x,20,380);
+    position.y = constrain(position.y,0,380);
+    position.x += velocity.x;
+    position.y += velocity.y;
     
+    if(position.x - SawsSize/2 <= 20){
+      velocity.x *= -1; //left wall
+    }
+    if(position.x + SawsSize/2 >= 380){
+      velocity.x *= -1; // right wall
+    }
+    if(position.y - SawsSize/2 <= 20){
+      velocity.y *= -1; // norht wall
+    }
+    if(position.y + SawsSize/2 >= 380){
+      velocity.y *= -1; // bottom wall
+      
+    }
   }
   void SawsDisplay() {
     if (!startScreen.isActive) {
@@ -19,8 +36,7 @@ class Saws {
       ellipse(position.x, position.y, SawsSize, SawsSize);
     }
   }
-  void SawsContact(float x, float y, float size) {
-
+  void SawsContact(float x, float y, float size) { // saws contact with Player
     if (dist(position.x, position.y, x, y) <= SawsSize/2 + size/2) {
       exit();
 
