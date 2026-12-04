@@ -25,7 +25,7 @@ class StartScreen {
     fill(255);
 
     // Title text
-    textSize(22);
+    textSize(29);
     text("SawsSawsSaws", 200, 70);
 
     // Play quit Help text

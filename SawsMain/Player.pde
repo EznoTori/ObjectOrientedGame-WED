@@ -1,9 +1,10 @@
 class Player {
 
-  float x = 200; // Starting X position
-  float y = 200; // Starting Y position
+  float Playerx = 200;
+  float Playery = 200; 
   float size = 40; // Player width & height
-  float speed = 4;
+  float speed = 3;
+  
   boolean up;
   boolean down;
   boolean left;
@@ -14,21 +15,21 @@ class Player {
 
   void playerMove() {
     if (!startScreen.isActive && !startScreen.isHelp) {
-      if (up)    y -= speed;
-      if (down)  y += speed;
-      if (left)  x -= speed;
-      if (right) x += speed;
+      if (up)    Playery -= speed;
+      if (down)  Playery += speed;
+      if (left)  Playerx -= speed;
+      if (right) Playerx += speed;
 
       // Keep the entire player inside the screen (this was the hardest trial and error of my life)
-      x = constrain(x, 20 + size/2, 10 + 380 - size + 10);
-      y = constrain(y, 20 + size/2, 10 + 380 - size + 10);
+      Playerx = constrain(Playerx, 20 + size/2, 10 + 380 - size + 10);
+      Playery = constrain(Playery, 20 + size/2, 10 + 380 - size + 10);
     }
   }
 
   void playerDisplay() {
     if (!startScreen.isActive) {
       imageMode(CENTER);
-      image(PlayerIm, x, y, size, size);
+      image(PlayerIm, Playerx, Playery, size, size);
     }
   }
 }

@@ -5,6 +5,7 @@ StartScreen startScreen; // declare classes
 Screen screen;
 HelpScreen helpScreen;
 Player player;
+Saws saws;
 
 void setup() {
   size(400, 400);
@@ -13,6 +14,7 @@ void setup() {
   screen = new Screen();
   helpScreen = new HelpScreen();
   player = new Player();
+  saws = new Saws(); // change to an array 
   PlayerIm = loadImage("Stickman.png");
 }
 
@@ -24,9 +26,14 @@ void draw() {
   } else {
     screen.ScreenDisplay(); // Runs game screen once Play is clicked
   }
-  player.playerDisplay();
+  player.playerDisplay();//player
   player.playerMove();
-  helpScreen.HelpDisplay();
+  
+  saws.SawsDisplay();// saws
+  saws.SawsContact(player.Playerx,player.Playery, player.size);
+
+  
+  helpScreen.HelpDisplay(); // help screen
 }
 void mousePressed() {
   if (startScreen.isActive) {
