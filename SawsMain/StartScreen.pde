@@ -49,7 +49,6 @@ class StartScreen {
     if(mouseX > 120 && mouseX < 280 && mouseY >  260 && mouseY <320){
       isHelp = true; //opens help screen
     }
-    
     // quit button
     if (mouseX > 20 && mouseX < 80 && mouseY > 340 && mouseY < 380) {
       exit(); // closes Processing window
