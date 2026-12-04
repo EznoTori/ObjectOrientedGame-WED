@@ -1,10 +1,10 @@
 class Player {
 
   float Playerx = 200;
-  float Playery = 200; 
-  float size = 40; // Player width & height
+  float Playery = 200;
+  float Psize = 40; // Player width & height
   float speed = 3;
-  
+
   boolean up;
   boolean down;
   boolean left;
@@ -21,15 +21,15 @@ class Player {
       if (right) Playerx += speed;
 
       // Keep the entire player inside the screen (this was the hardest trial and error of my life)
-      Playerx = constrain(Playerx, 20 + size/2, 10 + 380 - size + 10);
-      Playery = constrain(Playery, 20 + size/2, 10 + 380 - size + 10);
+      Playerx = constrain(Playerx, 20 + Psize/2, 10 + 380 - Psize + 10);
+      Playery = constrain(Playery, 20 + Psize/2, 10 + 380 - Psize + 10);
     }
   }
 
   void playerDisplay() {
     if (!startScreen.isActive) {
       imageMode(CENTER);
-      image(PlayerIm, Playerx, Playery, size, size);
+      image(PlayerIm, Playerx, Playery, Psize, Psize);
     }
   }
 }

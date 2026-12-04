@@ -14,7 +14,7 @@ class StartScreen {
     // Draw the boxes
     rect(100, 40, 300, 100);  // title box
     rect(120, 260, 280, 320); // help button
-    stroke(0,255,25);
+    stroke(0, 255, 25);
     rect(120, 160, 280, 220); // play button
 
     stroke(255, 0, 0);
@@ -30,14 +30,13 @@ class StartScreen {
 
     // Play quit Help text
     textSize(20);
-    fill(0,255,25);
+    fill(0, 255, 25);
     text("Play", 200, 190);
     fill(255);
     text("Help", 200, 290);
     fill(255, 0, 0);
     textSize(16);
     text("Quit", 50, 360);
-    
   }
 
   void checkButtons() {
@@ -46,7 +45,7 @@ class StartScreen {
       isActive = false; // Closesstart screen
     }
     //help Buton
-    if(mouseX > 120 && mouseX < 280 && mouseY >  260 && mouseY <320){
+    if (mouseX > 120 && mouseX < 280 && mouseY >  260 && mouseY <320) {
       isHelp = true; //opens help screen
     }
     // quit button

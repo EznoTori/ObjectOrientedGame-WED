@@ -6,6 +6,6 @@ class Screen {
     noFill();
     stroke(255);
     strokeWeight(4);
-    rect(20,20,380,380);
+    rect(20, 20, 380, 380);
   }
 }

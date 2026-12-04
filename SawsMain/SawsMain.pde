@@ -1,26 +1,55 @@
 // the start of SAWS SAWS SAWS
 PImage PlayerIm;
+int sawTimer = 0;
 
 StartScreen startScreen; // declare classes
 Screen screen;
 HelpScreen helpScreen;
 Player player;
-Saws saws;
+
+
+ArrayList<Saws> saws = new ArrayList<Saws>(); // saw array
+
 
 void setup() {
+  frameRate(60);
   size(400, 400);
   rectMode(CORNER);
   startScreen = new StartScreen();
   screen = new Screen();
   helpScreen = new HelpScreen();
   player = new Player();
-  saws = new Saws(); // change to an array 
+  saws.add(new Saws());
   PlayerIm = loadImage("Stickman.png");
 }
 
 void draw() {
   background(100);
 
+  sawTimer = sawTimer + 1;
+
+if(startScreen.isActive == false){
+  if (sawTimer >= frameRate * 5) { // timer to spawn saws
+    saws.add(new Saws());
+    println("saw");
+    sawTimer = 0;
+  }
+
+  for (int i = 0; i < saws.size(); i++) {
+    Saws part = saws.get(i);
+    part.SawsDisplay();
+    part.SawsMove();
+    part.SawsContact(player.Playerx, player.Playery, player.Psize, false); // player end
+  }
+  for (int i = 0; i < saws.size(); i++) {
+    Saws part = saws.get(i);
+    part.SawsContact(part.position.x, part.position.y, part.SawsSize, true); // saw bounce
+    for (int q = 0; q < saws.size(); q++) {
+      Saws pert = saws.get(q);
+      pert.SawsContact(part.position.x, part.position.y, part.SawsSize, true); // saw bounce
+    }
+  } //closes the for loop
+}
   if (startScreen.isActive) {
     startScreen.StartDisplay();
   } else {
@@ -28,12 +57,9 @@ void draw() {
   }
   player.playerDisplay();//player
   player.playerMove();
-  
-  saws.SawsDisplay();// saws
-  saws.SawsMove();
-  saws.SawsContact(player.Playerx,player.Playery, player.size);
 
-  
+
+
   helpScreen.HelpDisplay(); // help screen
 }
 void mousePressed() {

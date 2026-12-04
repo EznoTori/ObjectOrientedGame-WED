@@ -1,6 +1,0 @@
-class Timer{
-  
-  Timer(){
-    
-  }
-}
