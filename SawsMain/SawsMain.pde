@@ -28,7 +28,7 @@ void draw() {
 
   sawTimer = sawTimer + 1;
 
-if(startScreen.isActive == false){
+if(startScreen.isActive == false){ // wont start array untill the play button is clicked
   if (sawTimer >= frameRate * 5) { // timer to spawn saws
     saws.add(new Saws());
     println("saw");
