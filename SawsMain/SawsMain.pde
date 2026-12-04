@@ -1,4 +1,6 @@
 // the start of SAWS SAWS SAWS
+PImage PlayerIm;
+
 StartScreen startScreen; // declare classes
 Screen screen;
 HelpScreen helpScreen;
@@ -9,6 +11,7 @@ void setup() {
   startScreen = new StartScreen();
   screen = new Screen();
   helpScreen = new HelpScreen();
+  PlayerIm = loadImage("Stickman.png");
 }
 
 void draw() {

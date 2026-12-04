@@ -9,6 +9,7 @@ class Player {
     }
   }
   void playerDisplay() {
-    
+    imageMode(CENTER);
+    image(PlayerIm,200,200,200,200);
   }
 }
