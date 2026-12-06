@@ -45,6 +45,8 @@ class Saws {
         velocity.y *= -1;
       } else {
         println("yeowch");
+        GameOver.gameOver = true;
+        
       }
     }
   }

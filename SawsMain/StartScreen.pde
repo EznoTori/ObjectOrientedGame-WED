@@ -33,7 +33,9 @@ class StartScreen {
     fill(0, 255, 25);
     text("Play", 200, 190);
     fill(255);
-    text("Help", 200, 290);
+    textSize(20);
+    text("WASD to move.", 200, 280);
+    text("Dodge the Saws.",200,300);
     fill(255, 0, 0);
     textSize(16);
     text("Quit", 50, 360);
