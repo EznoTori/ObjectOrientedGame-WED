@@ -6,9 +6,9 @@ class Saws {
   float SawsSize = 40;
 
   Saws() {
-    position = new PVector (random(20, 380), random(20, 380));
-    velocity = new PVector(random(1, 2), random(1, 2)); 
-    accseloration = new PVector( 0.000000001,0.000000001); //adds every frame
+    position = new PVector (200, 100);
+    velocity = new PVector(random(1,2), random(1, 2));
+    accseloration = new PVector( 0.00000001, 0.00000001); //adds every frame
   }
   void SawsMove() {
     position.x = constrain(position.x, 20, 380);
@@ -31,7 +31,7 @@ class Saws {
       velocity.y *= -1; // bottom wall
     }
   }
-  
+
   void SawsDisplay() {
     if (!startScreen.isActive) {
       fill(255);
@@ -41,12 +41,11 @@ class Saws {
   }
   void SawsContact(float x, float y, float size, boolean isSaw) { // saws contact with Player
     if (dist(position.x, position.y, x, y) <= SawsSize/2 + size/2) {
-      if (isSaw) {
-        velocity.y *= -1;
+      if (isSaw) { // saw colision
+        velocity.x *= -1;
       } else {
         println("yeowch");
         gameover.gameOver = true;
-        
       }
     }
   }

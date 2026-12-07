@@ -4,7 +4,7 @@ int sawTimer = 0;
 
 StartScreen startScreen; // declare classes
 Screen screen;
-HelpScreen helpScreen;
+
 Player player;
 GameOver gameover;
 
@@ -18,7 +18,7 @@ void setup() {
   rectMode(CORNER);
   startScreen = new StartScreen();
   screen = new Screen();
-  helpScreen = new HelpScreen();
+
   player = new Player();
   gameover = new GameOver();
   saws.add(new Saws());
@@ -27,12 +27,16 @@ void setup() {
 
 void draw() {
   background(100);
+  if (startScreen.isActive) {
+    startScreen.StartDisplay();
+  } else {
+    screen.ScreenDisplay(); // Runs game screen once Play is clicked
+  }
 
   if (gameover.gameOver == true) {
     gameover.End();
   } else if (startScreen.isActive) {
     startScreen.StartDisplay();
-    helpScreen.HelpDisplay();
   } else {
     sawTimer = sawTimer + 1;
 
@@ -58,15 +62,10 @@ void draw() {
         }
       } //closes the for loop
     }
-    if (startScreen.isActive) {
-      startScreen.StartDisplay();
-    } else {
-      screen.ScreenDisplay(); // Runs game screen once Play is clicked
-    }
-  
+
+
     player.playerDisplay();//player
     player.playerMove();
-    helpScreen.HelpDisplay(); // help screen
   }
 }
 void mousePressed() {
