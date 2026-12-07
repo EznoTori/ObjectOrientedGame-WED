@@ -63,7 +63,7 @@ void draw() {
     } else {
       screen.ScreenDisplay(); // Runs game screen once Play is clicked
     }
-
+  
     player.playerDisplay();//player
     player.playerMove();
     helpScreen.HelpDisplay(); // help screen
