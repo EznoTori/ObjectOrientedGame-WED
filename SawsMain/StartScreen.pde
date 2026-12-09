@@ -29,9 +29,9 @@ class StartScreen {
     text("SawsSawsSaws", 200, 70);
 
     // Play quit Help text
-    textSize(20);
+    textSize(15);
     fill(0, 255, 25);
-    text("Play", 200, 190);
+    text("Play Press red Button", 200, 190);
     fill(255);
     textSize(20);
     text("WASD to move.", 200, 280);
