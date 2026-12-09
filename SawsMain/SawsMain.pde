@@ -62,14 +62,14 @@ void draw() {
         part.SawsContact(part.position.x, part.position.y, part.SawsSize, true); // saw bounce
         for (int q = 0; q < saws.size(); q++) {
           Saws pert = saws.get(q);
-          pert.SawsContact(part.position.x, part.position.y, part.SawsSize, true); // saw bounce
+          pert.SawsContact(part.position.x, part.position.y, part.SawsSize, true); // Flips Velocity to move saws 
         }
       } //closes the for loop
     }
 
-
     player.playerDisplay();//player
     player.playerMove();
+    
   }
 }
 void mousePressed() {
@@ -85,6 +85,7 @@ void keyPressed() {
 
   if (gameover.gameOver == true && (key == 'r' || key == 'R')) {
     gameover.gameOver = false;
+    sawCount = 0; // resets score
     saws.clear();           // Remove old saws
     saws.add(new Saws());   // Add 1 starting saw
     sawTimer = 0;           // Reset spawn timer
