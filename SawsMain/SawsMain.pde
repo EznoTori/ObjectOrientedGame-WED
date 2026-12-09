@@ -1,6 +1,7 @@
 // the start of SAWS SAWS SAWS
 PImage PlayerIm;
 int sawTimer = 0;
+int sawCount = 0;
 
 StartScreen startScreen; // declare classes
 Screen screen;
@@ -26,7 +27,7 @@ void setup() {
 }
 
 void draw() {
-  background(100);
+  background(40);
   if (startScreen.isActive) {
     startScreen.StartDisplay();
   } else {
@@ -34,7 +35,7 @@ void draw() {
   }
 
   if (gameover.gameOver == true) {
-    gameover.End();
+    gameover.End(sawCount);
   } else if (startScreen.isActive) {
     startScreen.StartDisplay();
   } else {
@@ -45,13 +46,15 @@ void draw() {
         saws.add(new Saws());
         println("saw");
         sawTimer = 0;
+        sawCount += sawCount +1;
       }
 
       for (int i = 0; i < saws.size(); i++) {
         Saws part = saws.get(i);
         part.SawsDisplay();
         part.SawsMove();
-        part.SawsContact(player.Playerx, player.Playery, player.Psize, false); // player end
+        part.SawsContact(player.Playerx, player.Playery, player.Psize, false);
+        
       }
       for (int i = 0; i < saws.size(); i++) {
         Saws part = saws.get(i);

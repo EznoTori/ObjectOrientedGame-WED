@@ -5,7 +5,7 @@ class GameOver {
   GameOver() {
   }
 
-  void End() {
+  void End(int sawCount) {
     if (gameOver == true) {
       if (gameOver == true) {
         background(0); // Black background
@@ -17,6 +17,7 @@ class GameOver {
         textSize(16);
         fill(255);
         text("Press 'R' to Restart", width / 2, height / 2 + 40);
+        text("Score: " + sawCount,width / 2, height / 2 + 60);
       }
     }
   }
