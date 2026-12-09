@@ -3,7 +3,7 @@ class Saws {
   PVector position;
   PVector velocity;
   PVector accseloration;
-  float SawsSize = 40;
+  float SawsSize = 35;
 
   Saws() {
     position = new PVector (200, 100);
@@ -36,13 +36,14 @@ class Saws {
     if (!startScreen.isActive) {
       fill(255);
       stroke(25);
-      ellipse(position.x, position.y, SawsSize, SawsSize);
+      imageMode(CENTER);
+      image(SawIm,position.x, position.y, SawsSize, SawsSize);
     }
   }
   void SawsContact(float x, float y, float size, boolean isSaw) { // saws contact with Player
     if (dist(position.x, position.y, x, y) <= SawsSize/2 + size/2) {
       if (isSaw) { // saw colision
-        velocity.x *= -1;
+        velocity.y *= -1; //if * by -1 causes change in y pos
       } else {
         println("yeowch");
         gameover.gameOver = true;

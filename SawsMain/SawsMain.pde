@@ -1,5 +1,7 @@
 // the start of SAWS SAWS SAWS
 PImage PlayerIm;
+PImage SawIm;
+
 import processing.sound.*;
 
 SoundFile song;
@@ -30,6 +32,7 @@ void setup() {
   gameover = new GameOver();
   saws.add(new Saws());
   PlayerIm = loadImage("Stickman.png");
+  SawIm = loadImage("Buzz.png");
 }
 
 void draw() {
