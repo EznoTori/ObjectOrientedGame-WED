@@ -18,10 +18,11 @@ class Saws {
     velocity.x += accseloration.x;
     velocity.y += accseloration.y;
 
-    if (position.x - SawsSize/2 <= 20 + 1) { // wall bounces
+// wall bounces SOURCED FROM POP Quiz 6
+    if (position.x - SawsSize/2 <= 20 + 1) { 
       velocity.x *= -1; //left wall
     }
-    if (position.x + SawsSize/2 >= 380 - 1) {
+    if (position.x + SawsSize/2 >= 380 - 1) {  
       velocity.x *= -1; // right wall
     }
     if (position.y - SawsSize/2 <= 20 - 1) {
@@ -31,6 +32,7 @@ class Saws {
       velocity.y *= -1; // bottom wall
     }
   }
+// wall bounces SOURCED FROM POP Quiz 6 values are changed and needed to restrict to the play area https://slate.sheridancollege.ca/d2l/le/content/1531724/viewContent/19864860/View 
 
   void SawsDisplay() {
     if (!startScreen.isActive) {

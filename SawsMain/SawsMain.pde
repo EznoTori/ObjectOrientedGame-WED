@@ -1,6 +1,12 @@
 // the start of SAWS SAWS SAWS
+// Sources https://slate.sheridancollege.ca/d2l/le/content/1531724/viewContent/19864860/View for the wall bouncing of the saws
+// where i found the infromation to import sound: https://processing.org/reference/libraries/sound/SoundFile.html
+// iterated my wall bounce code from https://slate.sheridancollege.ca/d2l/le/content/1531724/viewContent/19864860/View 
+
 PImage PlayerIm;
 PImage SawIm;
+PImage StartIm;
+PImage GameOIm;
 
 import processing.sound.*;
 
@@ -31,8 +37,10 @@ void setup() {
   player = new Player();
   gameover = new GameOver();
   saws.add(new Saws());
-  PlayerIm = loadImage("Stickman.png");
-  SawIm = loadImage("Buzz.png");
+  PlayerIm = loadImage("Stickman.png"); // loads the player image
+  SawIm = loadImage("Buzz.png"); // loads the saw image
+  StartIm = loadImage("MainScreen.png");// loads the start screen
+  GameOIm = loadImage("GameOver.png");
 }
 
 void draw() {
@@ -48,7 +56,7 @@ if (startScreen.isActive) {
 } else {
   screen.ScreenDisplay(); // Runs game screen once Play is clicked
 }
-
+// when game is over shows Game over screen
 if (gameover.gameOver == true) {
   // I SAID NO MUSIC
   println("I SAID NO MUSIC");
@@ -69,19 +77,21 @@ if (gameover.gameOver == true) {
       sawTimer = 0;
     }
 
-
+    //calls the saw functions
     for (int i = 0; i < saws.size(); i++) {
       Saws part = saws.get(i);
-      part.SawsDisplay();
-      part.SawsMove();
-      part.SawsContact(player.Playerx, player.Playery, player.Psize, false);
+      part.SawsDisplay(); 
+      part.SawsMove(); 
+      part.SawsContact(player.Playerx, player.Playery, player.Psize, false); // gives the saw contact with player
     }
+    // Checks the saw with other saws
     for (int i = 0; i < saws.size(); i++) {
       Saws part = saws.get(i);
-      part.SawsContact(part.position.x, part.position.y, part.SawsSize, true); // saw bounce
+      part.SawsContact(part.position.x, part.position.y, part.SawsSize, true);
+      //checks every saw to make sure they can contact each other
       for (int q = 0; q < saws.size(); q++) {
         Saws pert = saws.get(q);
-        pert.SawsContact(part.position.x, part.position.y, part.SawsSize, true); // Flips Velocity to move saws
+        pert.SawsContact(part.position.x, part.position.y, part.SawsSize, true);
       }
     } //closes the for loop
   }

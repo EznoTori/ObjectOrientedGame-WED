@@ -3,6 +3,7 @@ class Screen {
   Screen() {
   }
   void ScreenDisplay() {
+    rectMode(CORNERS);
     fill(100);
     stroke(255); // white boarder + screen
     strokeWeight(4);
